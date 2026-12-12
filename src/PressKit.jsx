@@ -13,7 +13,7 @@ const pressInfo = {
     ageRating: "10+",
     packageName: "com.theforgottenhouse.game",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.theforgottenhouse.game",
-    websiteUrl: "https://theforgottenhouse.com",
+    websiteUrl: "https://theforgottenhouse.wajeeha.dev",
     developer: "Wajeeha Khalil",
     publisher: "Wajeeha Khalil",
     contactEmail: "heyitswajeeha@gmail.com",
@@ -142,7 +142,7 @@ const contactInfo = {
 
 const socialLinks = [
   { platform: "Play Store", url: "https://play.google.com/store/apps/details?id=com.theforgottenhouse.game", handle: "@theforgottenhouse" },
-  { platform: "Website", url: "https://theforgottenhouse.com", handle: "theforgottenhouse.com" },
+  { platform: "Website", url: "https://theforgottenhouse.wajeeha.dev", handle: "theforgottenhouse.wajeeha.dev" },
   { platform: "Email", url: "mailto:heyitswajeeha@gmail.com", handle: "heyitswajeeha@gmail.com" }
 ];
 

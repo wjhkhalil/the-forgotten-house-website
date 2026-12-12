@@ -1,7 +1,7 @@
 // FAQ page for The Forgotten House
 // Accessible at /faq
 
-const faqs = [
+export const faqs = [
   {
     category: 'Getting Started',
     questions: [
@@ -390,7 +390,7 @@ const faqs = [
           <p>Stay up-to-date with The Forgotten House news and updates through these channels:</p>
           <ul>
             <li><strong>Play Store Listing</strong> - Check the "What's New" section for the latest updates and changes</li>
-            <li><strong>This Website</strong> - Visit <a href="/">theforgottenhouse.com</a> for announcements and news</li>
+            <li><strong>This Website</strong> - Visit <a href="/">theforgottenhouse.wajeeha.dev</a> for announcements and news</li>
             <li><strong>Email Notifications</strong> - We may send important updates to the email associated with your Google Play account (very rare, only for major announcements)</li>
           </ul>
           <p><strong>Upcoming Features:</strong></p>

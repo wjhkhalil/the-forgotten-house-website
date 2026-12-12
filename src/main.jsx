@@ -6,13 +6,26 @@ import Privacy from './Privacy.jsx';
 import Terms from './Terms.jsx';
 import Faq from './Faq.jsx';
 import PressKit from './PressKit.jsx';
+import { applySeo } from './seo.js';
 
 const pages = {
-  '/privacy': [Privacy, 'Privacy Policy | The Forgotten House'],
-  '/terms': [Terms, 'Terms of Service | The Forgotten House'],
-  '/faq': [Faq, 'FAQ | The Forgotten House'],
-  '/press': [PressKit, 'Press Kit | The Forgotten House'],
+  '/': App,
+  '/privacy': Privacy,
+  '/terms': Terms,
+  '/faq': Faq,
+  '/press': PressKit,
 };
-const [Page, title] = pages[window.location.pathname.replace(/\/+$/, '')] ?? [App];
-if (title) document.title = title;
+
+function NotFound() {
+  return <main id="main" className="privacy section">
+    <p className="eyebrow">Page not found</p>
+    <h1>This door does not lead anywhere.</h1>
+    <p>The page you requested does not exist. Return to the official website to learn about the game or download it for Android.</p>
+    <p><a className="button primary" href="/">Return to The Forgotten House</a></p>
+  </main>;
+}
+
+const pathname = window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/+$/, '');
+const Page = pages[pathname] || NotFound;
+applySeo(pathname);
 createRoot(document.getElementById('root')).render(<StrictMode><Page /></StrictMode>);
