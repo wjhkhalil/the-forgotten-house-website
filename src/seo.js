@@ -6,7 +6,7 @@ const image = `${SITE_URL}/assets/og-image.jpg`;
 export const pageSeo = {
   '/': {
     title: 'The Forgotten House | Hidden Object Mystery Game',
-    description: 'Play The Forgotten House, a free hidden-object mystery game for Android. Explore hand-painted rooms, solve puzzles, and uncover the truth offline.',
+    description: 'Play The Forgotten House, a free hidden-object mystery game for Android. Explore hand-painted rooms, solve puzzles, and uncover the truth across 25 chapters.',
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -32,10 +32,10 @@ export const pageSeo = {
           alternateName: 'The Forgotten House: A Hidden-Object Mystery',
           url: `${SITE_URL}/`,
           image,
-          description: 'A free, story-driven hidden-object mystery game for Android with hand-painted rooms, environmental puzzles, and offline play.',
+          description: 'A free, story-driven hidden-object mystery game for Android with hand-painted rooms, environmental puzzles, and 25 chapters.',
           applicationCategory: 'GameApplication',
           applicationSubCategory: 'Hidden-object puzzle adventure',
-          operatingSystem: 'Android 5.0 or later',
+          operatingSystem: 'Android 7.0 or later',
           genre: ['Hidden object', 'Mystery', 'Puzzle', 'Adventure'],
           gamePlatform: ['Android', 'Google Play'],
           playMode: 'SinglePlayer',
@@ -45,7 +45,7 @@ export const pageSeo = {
           author: { '@id': `${SITE_URL}/#developer` },
           publisher: { '@id': `${SITE_URL}/#developer` },
           datePublished: '2026-11-06',
-          dateModified: '2026-12-12',
+          dateModified: '2026-12-13',
           screenshot: ['manor', 'boathouse', 'sanatorium'].map((name) => `${SITE_URL}/assets/${name}.webp`),
           installUrl: PLAY_STORE_URL,
           sameAs: [PLAY_STORE_URL],
@@ -55,7 +55,7 @@ export const pageSeo = {
   },
   '/faq': {
     title: 'The Forgotten House FAQ | Gameplay & Android Help',
-    description: 'Get answers about The Forgotten House gameplay, hints, offline play, saving, Android requirements, ads, locations, and technical support.',
+    description: 'Get answers about The Forgotten House gameplay, hints, internet requirements, saving, Android requirements, ads, locations, and technical support.',
   },
   '/press': {
     title: 'The Forgotten House Press Kit | Game Facts & Media',

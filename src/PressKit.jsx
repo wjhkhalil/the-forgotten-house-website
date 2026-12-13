@@ -8,7 +8,7 @@ const pressInfo = {
     genre: ["Hidden Object", "Puzzle", "Adventure", "Mystery", "Detective"],
     platforms: ["Android (Google Play)"],
     releaseDate: "November 6, 2026",
-    price: "Free (with optional ads)",
+    price: "Free (with ads)",
     contentRating: "PEGI 7 (Implied Violence, Mild Violence, Fear)",
     ageRating: "10+",
     packageName: "com.theforgottenhouse.game",
@@ -29,7 +29,7 @@ Each location contains multiple chapters filled with cleverly hidden objects, en
 
 The game features unique chapter mechanics including fog, darkness, tides, frost, candles, mirrors, and X-rays, creating varied and engaging gameplay. A built-in hint system helps players who get stuck, while automatic saving and chapter scoring encourage completion and replayability.
 
-With its atmospheric storytelling and relaxing pace, The Forgotten House is perfect for fans of hidden object games, mystery adventures, and gothic stories. The game is completely free to play, with optional ads that support development and provide additional hints.`
+With its atmospheric storytelling and relaxing pace, The Forgotten House is perfect for fans of hidden object games, mystery adventures, and gothic stories. The game is free to play and supported by ads. Optional rewarded video ads provide additional hints. An internet connection is required to play, and chapter packs download as players progress.`
   },
   
   features: [
@@ -41,25 +41,25 @@ With its atmospheric storytelling and relaxing pace, The Forgotten House is perf
     "Automatic saving - never lose your progress",
     "Chapter scoring with stars and best times",
     "Touch-friendly controls optimized for phones and tablets",
-    "Play completely offline (ads require internet)",
-    "No timers or rush - play at your own pace"
+    "Automatic chapter downloads and online checks keep content up to date",
+    "No time limits or rushed searches - play at your own pace"
   ],
   
   locations: [
     {
       name: "Ashworth Manor",
       description: "A family estate, sealed in silence. The first door opens here, beginning your investigation into the disappearances.",
-      chapters: "Multiple mystery-filled rooms"
+      chapters: "8 chapters: Bedroom, Basement, Attic, Grand Staircase, Washroom, Living Room, Kitchen, and Study"
     },
     {
       name: "Blackwater Boathouse", 
       description: "Where the tide carries old secrets in. A lakeside location holding mysteries beneath the water and in the storm-battered structure.",
-      chapters: "Several water-themed investigations"
+      chapters: "10 chapters: Jetty, Boat Shed, Loft, Workshop, Sunken Boat, Ice House, Lighthouse Steps, Lamp Room, Island Chapel, and Dr Vane's Cottage"
     },
     {
       name: "Hollowmere Sanatorium",
       description: "Its records were never meant to survive. The final location, filled with medical equipment, patient history, and unsettling secrets.",
-      chapters: "Final chapters revealing the complete story"
+      chapters: "7 chapters: Gate Lodge, X-Ray Room, Laundry, Boiler Room, Dispensary, Matron's Office, and Ward Seven"
     }
   ],
   
@@ -75,15 +75,15 @@ As players progress, they discover that the "forgotten house" of the title refer
   
   technical: {
     requirements: {
-      os: "Android 5.0 (Lollipop) or higher",
-      ram: "2GB recommended",
-      storage: "100MB+ free space",
-      permissions: ["Internet (for ads and updates)", "Vibration (optional)", "Advertising ID (for ad targeting)"]
+      os: "Android 7.0 (Nougat, API 24) or higher",
+      ram: "No specific RAM requirement published",
+      storage: "Space for the app and chapter packs downloaded during play",
+      permissions: ["Internet and network state (chapter server, chapter downloads, and ads)", "Vibration (optional)", "Advertising ID (for Google AdMob)"]
     },
-    engine: "Custom-built for mobile",
-    controllerSupport: "Touch controls only",
-    saveSystem: "Local device storage",
-    offlinePlay: "Yes (complete game, ads require internet)"
+    engine: "Godot 4.7 (GDScript)",
+    controllerSupport: "Touch controls on Android",
+    saveSystem: "Automatic saving to local device storage",
+    internetRequirement: "Internet required; chapter packs download during play"
   },
   
   artwork: {
@@ -164,12 +164,26 @@ export default function PressKit() {
         <a href="/">Back to the house</a>
       </nav>
     </header>
-    <main id="main" className="privacy section">
-      <p className="eyebrow">For the press</p>
-      <h1>The house tells its story to the world.</h1>
-      <p className="privacy-date">Press Kit for Media Professionals</p>
+    <main id="main" className="privacy press-page section">
+      <div className="press-hero">
+        <div>
+          <p className="eyebrow">Official media resources</p>
+          <h1>The Forgotten House Press Kit</h1>
+          <p className="press-intro">Game facts, story details, artwork information, and developer quotes for journalists, reviewers, and creators.</p>
+          <div className="press-hero-actions">
+            <a className="button primary" href={`mailto:${contactInfo.press.email}?subject=${encodeURIComponent(contactInfo.press.subjectLine)}`}>Contact for press</a>
+            <a className="button secondary" href={pressInfo.game.playStoreUrl} target="_blank" rel="noreferrer">View on Google Play</a>
+          </div>
+        </div>
+        <aside className="press-release-card" aria-label="Release summary">
+          <p>Now available</p>
+          <strong>Android</strong>
+          <dl><div><dt>Released</dt><dd>November 6, 2026</dd></div><div><dt>Price</dt><dd>Free with ads</dd></div><div><dt>Developer</dt><dd>Wajeeha Khalil</dd></div></dl>
+        </aside>
+      </div>
+      <nav className="press-nav" aria-label="Press kit sections"><a href="#facts">Game facts</a><a href="#description">Descriptions</a><a href="#assets">Press assets</a><a href="#contact">Contact</a></nav>
 
-      <section>
+      <section id="facts">
         <h2><span>01</span>Quick Information</h2>
         <div className="press-grid">
           <div>
@@ -201,7 +215,7 @@ export default function PressKit() {
         </div>
       </section>
 
-      <section>
+      <section id="description">
         <h2><span>02</span>Game Description</h2>
         <div className="description-levels">
           <div>
@@ -243,17 +257,23 @@ export default function PressKit() {
 
       <section>
         <h2><span>05</span>Story & Themes</h2>
-        <div>
-          <h3>Teaser</h3>
-          <p><em>{pressInfo.story.teaser}</em></p>
-          <h3>Synopsis</h3>
-          <p style={{whiteSpace: 'pre-line'}}>{pressInfo.story.synopsis}</p>
-          <h3>Themes</h3>
-          <ul>
-            {pressInfo.story.themes.map((theme, index) => (
-              <li key={theme}><span>0{index + 1}</span>{theme}</li>
-            ))}
-          </ul>
+        <div className="story-panel">
+          <div className="story-teaser">
+            <h3>Teaser</h3>
+            <p>{pressInfo.story.teaser}</p>
+          </div>
+          <div className="story-synopsis">
+            <h3>Synopsis</h3>
+            <p>{pressInfo.story.synopsis}</p>
+          </div>
+          <div className="story-themes">
+            <h3>Themes</h3>
+            <ul className="tag-list">
+              {pressInfo.story.themes.map((theme) => (
+                <li key={theme}>{theme}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -282,7 +302,7 @@ export default function PressKit() {
               <dt>Engine</dt><dd>{pressInfo.technical.engine}</dd>
               <dt>Controller Support</dt><dd>{pressInfo.technical.controllerSupport}</dd>
               <dt>Save System</dt><dd>{pressInfo.technical.saveSystem}</dd>
-              <dt>Offline Play</dt><dd>{pressInfo.technical.offlinePlay}</dd>
+              <dt>Internet Requirement</dt><dd>{pressInfo.technical.internetRequirement}</dd>
             </dl>
           </div>
         </div>
@@ -290,38 +310,45 @@ export default function PressKit() {
 
       <section>
         <h2><span>07</span>Art & Design</h2>
-        <div>
-          <h3>Art Style</h3>
-          <p>{pressInfo.artwork.style}</p>
-          <h3>Inspirations</h3>
-          <ul>
-            {pressInfo.artwork.inspirations.map((insp, index) => (
-              <li key={insp}><span>0{index + 1}</span>{insp}</li>
-            ))}
-          </ul>
-          <h3>Color Palette</h3>
-          <ul>
-            {pressInfo.artwork.colorPalette.map((color, index) => (
-              <li key={color}><span>0{index + 1}</span>{color}</li>
-            ))}
-          </ul>
-          <h3>Notable Assets</h3>
-          <ul>
-            {pressInfo.artwork.notableAssets.map((asset, index) => (
-              <li key={asset}><span>0{index + 1}</span>{asset}</li>
-            ))}
-          </ul>
+        <div className="art-grid">
+          <div className="art-overview">
+            <h3>Art Style</h3>
+            <p>{pressInfo.artwork.style}</p>
+            <h3>Inspirations</h3>
+            <ul className="press-detail-list">
+              {pressInfo.artwork.inspirations.map((inspiration) => (
+                <li key={inspiration}>{inspiration}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Color Palette</h3>
+            <ul className="press-detail-list palette-list">
+              {pressInfo.artwork.colorPalette.map((color) => (
+                <li key={color}>{color}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Notable Assets</h3>
+            <ul className="press-detail-list">
+              {pressInfo.artwork.notableAssets.map((asset) => (
+                <li key={asset}>{asset}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section>
+      <section id="assets">
         <h2><span>08</span>Press Assets</h2>
-        <div>
+        <div className="press-assets-panel">
           <p>{pressInfo.pressAssets.statement}</p>
+          <a className="text-link" href={`mailto:${contactInfo.primary.email}?subject=${encodeURIComponent('Press asset request: The Forgotten House')}`}>Request media assets <span>→</span></a>
           <h3>Available Assets</h3>
-          <ul>
-            {pressInfo.pressAssets.available.map((asset, index) => (
-              <li key={asset}><span>0{index + 1}</span>{asset}</li>
+          <ul className="asset-list">
+            {pressInfo.pressAssets.available.map((asset) => (
+              <li key={asset}><span aria-hidden="true">✓</span>{asset}</li>
             ))}
           </ul>
           <p><em>{pressInfo.pressAssets.usage}</em></p>
@@ -357,15 +384,15 @@ export default function PressKit() {
             </div>
           ))}
         </div>
-        <h3>Social & Contact</h3>
-        <ul>
-          {socialLinks.map((social, index) => (
-            <li key={social.platform}><span>0{index + 1}</span>({social.platform}): <a href={social.url} target="_blank" rel="noreferrer">{social.handle}</a></li>
+        <h3 className="links-heading">Social & Contact</h3>
+        <ul className="social-link-list">
+          {socialLinks.map((social) => (
+            <li key={social.platform}><span>{social.platform}</span><a href={social.url} target="_blank" rel="noreferrer">{social.handle}</a></li>
           ))}
         </ul>
       </section>
 
-      <section>
+      <section id="contact">
         <h2><span>11</span>Contact for Press Inquiries</h2>
         <div className="contact-section">
           <p>For press inquiries, interview requests, review copies, or any media-related questions, please contact:</p>
@@ -380,11 +407,12 @@ export default function PressKit() {
             <dd>{contactInfo.press.preferredContact}</dd>
           </dl>
           <p>Please include your media outlet, deadline, and specific request in your inquiry.</p>
+          <a className="button primary" href={`mailto:${contactInfo.press.email}?subject=${encodeURIComponent(contactInfo.press.subjectLine)}`}>Email the developer</a>
         </div>
       </section>
 
       <div className="press-footer">
-        <p><strong>Last Updated:</strong> November 6, 2026</p>
+        <p><strong>Last Updated:</strong> December 13, 2026</p>
         <p><strong>Version:</strong> 1.0</p>
         <p>This press kit is maintained by {pressInfo.game.developer}. All information is accurate as of the last update date.</p>
       </div>

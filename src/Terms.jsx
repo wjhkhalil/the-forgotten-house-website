@@ -1,6 +1,6 @@
 // Shown at /terms. Keep this in step with the game and src/Privacy.jsx: if
 // purchases, accounts or online features are added, these terms must change.
-const EFFECTIVE_DATE = 'November 6, 2026';
+const EFFECTIVE_DATE = 'December 13, 2026';
 const CONTACT_EMAIL = 'heyitswajeeha@gmail.com';
 
 const sections = [
@@ -24,7 +24,7 @@ const sections = [
   </>],
   ['Ads and third-party services', <>
     <p>The game is free and is supported by ads served by Google AdMob. You may be offered an optional video ad in exchange for a hint, and a full-screen ad may appear between some chapters. We do not control the content of these ads and are not responsible for the products or services they promote.</p>
-    <p>Your use of Google Play and of Google’s services is also subject to Google’s own terms. Our <a href="/privacy">Privacy Policy</a> explains what information the game and its advertising partners handle.</p>
+    <p>Chapter content is delivered through Cloudflare. Your use of Google Play and of Google’s services is also subject to Google’s own terms. Our <a href="/privacy">Privacy Policy</a> explains what information the game, chapter hosting and advertising partners handle.</p>
   </>],
   ['Your saved progress', <>
     <p>The game has no accounts, and your progress is saved only on your device. Clearing the game’s storage, uninstalling the game or losing or replacing your device may permanently erase your progress, and we have no copy from which to restore it.</p>
@@ -33,7 +33,7 @@ const sections = [
     <p>The game is not directed at children under 13. If you are under the age of majority where you live, please make sure a parent or guardian has reviewed these terms with you.</p>
   </>],
   ['Updates and availability', <>
-    <p>We may update, change or remove parts of the game at any time, and we may stop offering it altogether. Some updates may be needed to keep playing. The game plays offline, but ads need an internet connection, so an ad-based hint may not be available when you are offline.</p>
+    <p>We may update, change or remove parts of the game at any time, and we may stop offering it altogether. Some updates may be needed to keep playing. An internet connection is required to play. The game checks the chapter server when it starts and whenever you open a chapter, and downloads chapter content as you progress. Ads and ad-based hints also require an internet connection.</p>
   </>],
   ['No warranty', <>
     <p>To the fullest extent permitted by law, the game and this website are provided “as is” and “as available”, without warranties of any kind, whether express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement. We do not promise that the game will be uninterrupted, free of errors or compatible with every device.</p>
