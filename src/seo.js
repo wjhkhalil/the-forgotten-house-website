@@ -45,7 +45,7 @@ export const pageSeo = {
           author: { '@id': `${SITE_URL}/#developer` },
           publisher: { '@id': `${SITE_URL}/#developer` },
           datePublished: '2026-11-06',
-          dateModified: '2026-12-13',
+          dateModified: '2026-12-24',
           screenshot: ['manor', 'boathouse', 'sanatorium'].map((name) => `${SITE_URL}/assets/${name}.webp`),
           installUrl: PLAY_STORE_URL,
           sameAs: [PLAY_STORE_URL],

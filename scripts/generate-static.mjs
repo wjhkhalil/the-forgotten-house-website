@@ -19,7 +19,12 @@ try {
     server.ssrLoadModule('/src/Faq.jsx'),
   ]);
   const pages = { '/': App, '/privacy': Privacy, '/terms': Terms, '/faq': Faq, '/press': PressKit };
-  const template = await readFile(resolve('dist/index.html'), 'utf8');
+  const { isWinterHouseOpen } = await server.ssrLoadModule('/src/winterHouse.js');
+  let template = await readFile(resolve('dist/index.html'), 'utf8');
+  // Load the picture that is really at the top of the page first.
+  if (isWinterHouseOpen()) {
+    template = template.replace(/<link rel="preload" as="image"[^>]*>/, '<link rel="preload" as="image" href="/assets/winter-house.webp" imagesrcset="/assets/winter-house-800.webp 800w, /assets/winter-house.webp 1920w" imagesizes="(max-width: 760px) 660px, 100vw" fetchpriority="high" />');
+  }
 
   const textContent = (node) => {
     if (node == null || typeof node === 'boolean') return '';

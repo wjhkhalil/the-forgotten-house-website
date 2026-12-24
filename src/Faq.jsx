@@ -225,6 +225,14 @@ export const faqs = [
         </>
       },
       {
+        q: 'What is the Winter House event?',
+        a: <>
+          <p><strong>The Winter House</strong> is a Holiday Special with its own story and five extra rooms: the Snowy Porch, the Christmas Parlour, the Christmas Kitchen, Elsie's Bedroom, and the New Year Clock Room.</p>
+          <p>It is free and open in the game from <strong>24 December to 10 January</strong>. Start it from the main menu. You don't need to finish the main chapters first.</p>
+          <p>If you can't see it, update the game on Google Play and check that your device's date is correct.</p>
+        </>
+      },
+      {
         q: 'Are there more locations coming?',
         a: <>
           <p>The current version of The Forgotten House includes the three main locations (Ashworth Manor, Blackwater Boathouse, and Hollowmere Sanatorium) with 25 chapters total.</p>
