@@ -1,6 +1,10 @@
 // FAQ page for The Forgotten House
 // Accessible at /faq
 
+import { currentEvent } from './events.js';
+
+const event = currentEvent();
+
 export const faqs = [
   {
     category: 'Getting Started',
@@ -224,14 +228,14 @@ export const faqs = [
           <p>Each chapter introduces new gameplay mechanics, story developments, and hidden objects to find. The chapters are designed to be completed in order, as the story builds upon your discoveries from previous rooms.</p>
         </>
       },
-      {
-        q: 'What is the Winter House event?',
+      ...(event ? [{
+        q: `What is the ${event.nav} event?`,
         a: <>
-          <p><strong>The Winter House</strong> is a Holiday Special with its own story and five extra rooms: the Snowy Porch, the Christmas Parlour, the Christmas Kitchen, Elsie's Bedroom, and the New Year Clock Room.</p>
-          <p>It is free and open in the game from <strong>24 December to 10 January</strong>. Start it from the main menu. You don't need to finish the main chapters first.</p>
+          <p><strong>{event.name}</strong> is a {event.label} with its own story and {event.rooms.length} extra rooms: {event.rooms.map(([title]) => title).join(', ')}.</p>
+          <p>It is free and open in the game from <strong>{event.dates}</strong>. Start it from the main menu. You don't need to finish the main chapters first.</p>
           <p>If you can't see it, update the game on Google Play and check that your device's date is correct.</p>
         </>
-      },
+      }] : []),
       {
         q: 'Are there more locations coming?',
         a: <>
