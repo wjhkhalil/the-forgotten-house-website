@@ -1,6 +1,10 @@
 // Press Kit page for The Forgotten House
 // Accessible at /press
 
+import { currentEvent } from './events.js';
+
+const event = currentEvent();
+
 const pressInfo = {
   game: {
     title: "The Forgotten House",
@@ -34,7 +38,7 @@ With its atmospheric storytelling and relaxing pace, The Forgotten House is perf
   
   features: [
     "25 gripping chapters across 3 abandoned locations",
-    "Holiday Special, The Winter House: 5 extra rooms, open 24 December to 10 January",
+    ...(event ? [`${event.label}, ${event.name}: 5 extra rooms, open ${event.dates}`] : []),
     "Hand-painted rooms filled with cleverly hidden objects",
     "Unique chapter mechanics including fog, darkness, tides, frost, candles, mirrors, and X-rays",
     "Story-driven investigation with journal to track discoveries",
