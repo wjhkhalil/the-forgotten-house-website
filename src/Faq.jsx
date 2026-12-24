@@ -1,7 +1,7 @@
 // FAQ page for The Forgotten House
 // Accessible at /faq
 
-const faqs = [
+export const faqs = [
   {
     category: 'Getting Started',
     questions: [
@@ -15,18 +15,17 @@ const faqs = [
             <li>Waiting for the download to complete (requires internet connection)</li>
             <li>Opening the game from your app drawer or home screen</li>
           </ol>
-          <p>The game is completely free to download and play, with optional ads that help support development.</p>
+          <p>The game is free to download and play, with ads that help support development. Rewarded video ads for extra hints are optional.</p>
         </>
       },
       {
         q: 'What devices are supported?',
         a: <>
-          <p>The Forgotten House is designed for Android phones and tablets running Android 5.0 (Lollipop) and above. The game should work on most modern Android devices.</p>
-          <p><strong>Recommended specifications:</strong></p>
+          <p>The Forgotten House is designed for Android phones and tablets running <strong>Android 7.0 (Nougat, API 24) or higher</strong>.</p>
+          <p><strong>Storage and connection:</strong></p>
           <ul>
-            <li>Android 6.0 or higher</li>
-            <li>2GB RAM or more</li>
-            <li>At least 100MB of free storage space</li>
+            <li>Keep enough free storage for the app and chapter packs downloaded as you play.</li>
+            <li>An internet connection is required to open chapters and download their content.</li>
           </ul>
           <p>For the best experience, use a device with a larger screen size to better enjoy the detailed hand-painted rooms.</p>
         </>
@@ -49,7 +48,7 @@ const faqs = [
           <p>The Forgotten House is a hidden-object mystery game. Here's how to play:</p>
           <ol>
             <li><strong>Search Rooms</strong> - Tap on objects in the scene to find items from your list</li>
-            <li><strong>Use Hints</strong> - If you're stuck, use the hint button to get help (limited uses between ads)</li>
+            <li><strong>Use Hints</strong> - If you're stuck, use the hint button to highlight an object's area. Each chapter includes one free hint; later hints require an optional rewarded ad.</li>
             <li><strong>Solve Puzzles</strong> - Some objects require solving locks, codes, or environmental puzzles</li>
             <li><strong>Follow the Story</strong> - Use your journal to track clues and understand the mystery</li>
             <li><strong>Complete Chapters</strong> - Each room has multiple objectives to complete before moving on</li>
@@ -62,10 +61,11 @@ const faqs = [
         a: <>
           <p>You can use hints whenever you're stuck finding an object. Here's how they work:</p>
           <ul>
-            <li>Each chapter provides a limited number of free hints</li>
-            <li>Tap the hint button (usually a lightbulb or magnifying glass icon) to get help</li>
-            <li>The game will highlight or point to an object you need to find</li>
-            <li>Additional hints can sometimes be earned by watching optional video ads</li>
+            <li>Each chapter provides one free hint</li>
+            <li>Tap the Hint button to get help</li>
+            <li>The game highlights the area around an object you need to find and moves the camera toward it</li>
+            <li>After the free hint, you can watch an optional rewarded video ad for each additional hint</li>
+            <li>A cooldown applies between hints, and the cooldown grows in later chapters</li>
           </ul>
           <p><strong>Tip:</strong> Try to use hints sparingly! Completing chapters without hints earns you more stars.</p>
         </>
@@ -75,23 +75,23 @@ const faqs = [
         a: <>
           <p>The journal is your companion throughout The Forgotten House. It helps you:</p>
           <ul>
-            <li><strong>Track Story Clues</strong> - Collect and review important story elements and evidence</li>
-            <li><strong>Remember Objectives</strong> - Keep track of what you need to find in each chapter</li>
-            <li><strong>Store Keepsakes</strong> - Save special items you discover that tell the story</li>
-            <li><strong>Review Progress</strong> - See which chapters you've completed and your star ratings</li>
+            <li><strong>Track Story Clues</strong> - Review clues attached to objects you discover</li>
+            <li><strong>Read Letters</strong> - Revisit the letters unlocked by completing chapters</li>
+            <li><strong>Browse by Location</strong> - Entries are organized under their respective houses</li>
           </ul>
-          <p>Access your journal from the main menu or during gameplay (usually through a book or notebook icon).</p>
+          <p>Access your journal from the main menu or the pause menu during gameplay. Chapter stars and best times appear in the Chapters menu.</p>
         </>
       },
       {
         q: 'What are the stars for?',
         a: <>
-          <p>Stars are your reward for completing chapters efficiently. You can earn up to 3 stars per chapter based on:</p>
+          <p>You can earn up to 3 stars per chapter. Each condition awards one star independently:</p>
           <ul>
-            <li><strong>★ First Star</strong> - Complete the chapter</li>
-            <li><strong>★★ Second Star</strong> - Complete without using hints</li>
-            <li><strong>★★★ Third Star</strong> - Complete quickly with minimal mistakes</li>
+            <li><strong>Chapter complete</strong> - Finish the chapter</li>
+            <li><strong>No hints used</strong> - Finish without using any hints</li>
+            <li><strong>At most 3 wrong taps</strong> - Make no more than three incorrect taps</li>
           </ul>
+          <p>Your completion time is recorded separately and does not affect your star rating.</p>
           <p>Stars are a great way to track your progress and challenge yourself to improve. You can revisit completed chapters anytime to try for more stars!</p>
         </>
       },
@@ -116,15 +116,14 @@ const faqs = [
       {
         q: 'Does the game require an internet connection?',
         a: <>
-          <p>The Forgotten House is primarily an <strong>offline game</strong>. You can play through all chapters, find objects, solve puzzles, and enjoy the complete story without an internet connection.</p>
-          <p>However, an internet connection is required for:</p>
+          <p><strong>Yes. An internet connection is required to play.</strong> The game checks the chapter server when it starts and whenever you open a chapter, even if that chapter's files are already cached.</p>
+          <p>Internet access is used for:</p>
           <ul>
-            <li>Downloading the game from Play Store</li>
-            <li>Watching ad-based hints (when available)</li>
-            <li>Loading ads that support the free version</li>
-            <li>Checking for game updates</li>
+            <li>Checking the chapter server and downloading chapter packs as you progress</li>
+            <li>Downloading and updating the game from Google Play</li>
+            <li>Loading ads and optional rewarded-video hints</li>
           </ul>
-          <p>This means you can play on planes, in areas with poor connectivity, or anywhere you want to enjoy some offline gaming!</p>
+          <p>Downloaded chapter packs remain cached on your device, but the online check is still required each time you open a chapter.</p>
         </>
       },
       {
@@ -135,7 +134,7 @@ const faqs = [
             <li>Which chapters you've completed</li>
             <li>Objects already found in unfinished rooms</li>
             <li>Your best scores and times</li>
-            <li>Your journal entries and collected keepsakes</li>
+            <li>Your journal clues and completed-chapter letters</li>
             <li>Your settings (sound, music, vibration)</li>
           </ul>
           <p><strong>Important:</strong> Your progress is saved locally on your device. If you uninstall the game, clear its data, or switch to a new device, your progress will not transfer automatically.</p>
@@ -145,15 +144,8 @@ const faqs = [
         q: 'How do I transfer my progress to a new device?',
         a: <>
           <p>Currently, The Forgotten House does not have cloud saving functionality. Your progress is stored locally on your device.</p>
-          <p><strong>To transfer progress manually:</strong></p>
-          <ol>
-            <li>On your old device, locate the game's save files (usually in Android/data/com.theforgottenhouse.game/ or similar)</li>
-            <li>Copy these files to your new device</li>
-            <li>Place them in the same directory structure</li>
-            <li>Grant the game necessary permissions on your new device</li>
-          </ol>
-          <p><strong>Note:</strong> This process varies by Android version and manufacturer. We recommend completing chapters on your current device before switching, or contact us for assistance.</p>
-          <p>We're considering adding cloud save functionality in future updates based on player feedback.</p>
+          <p>The save file is kept in the game's private app storage, which Android normally prevents other apps and file managers from accessing. There is no supported in-game export or manual transfer feature.</p>
+          <p>Starting on a new device begins with a fresh save. Clearing the app's storage or uninstalling it can also permanently erase progress.</p>
         </>
       },
       {
@@ -167,10 +159,10 @@ const faqs = [
           </ul>
           <p><strong>Important:</strong></p>
           <ul>
-            <li>Ads are completely optional - you never <em>have</em> to watch them</li>
+            <li>Rewarded video ads for extra hints are optional</li>
             <li>Ad-based hints are a convenience, not a requirement</li>
-            <li>The game is fully playable without ever viewing an ad</li>
-            <li>All ads are family-friendly and appropriate for our PEGI 7 rating</li>
+            <li>Full-screen ads can appear between some chapters</li>
+            <li>Ad content is provided by Google AdMob and can vary</li>
           </ul>
           <p>If you prefer an ad-free experience, please let us know! Your feedback helps shape future updates.</p>
         </>
@@ -216,7 +208,7 @@ const faqs = [
         a: <>
           <p>The Forgotten House tells a story of mystery, disappearance, and forgotten history. As you investigate:</p>
           <p>A family estate at Ashworth Manor holds the first clues to multiple disappearances. The Blackwater Boathouse reveals secrets tied to the lake and its tides. Finally, Hollowmere Sanatorium connects all the stories through medical records and the memories of patients who were never meant to be remembered.</p>
-          <p>The complete story unfolds as you find objects, read documents, and piece together what happened to the missing people. Every discovery brings you closer to understanding the truth behind theThree abandoned houses.</p>
+          <p>The complete story unfolds as you find objects, read documents, and piece together what happened to the missing people. Every discovery brings you closer to understanding the truth behind the three connected locations.</p>
           <p>We won't spoil the full story here - it's much more rewarding to discover it for yourself through investigation!</p>
         </>
       },
@@ -225,11 +217,19 @@ const faqs = [
         a: <>
           <p>The Forgotten House features <strong>25 chapters</strong> spread across the three main locations:</p>
           <ul>
-            <li>Multiple chapters in Ashworth Manor</li>
-            <li>Several chapters in Blackwater Boathouse</li>
-            <li>The remaining chapters in Hollowmere Sanatorium</li>
+            <li><strong>8 chapters</strong> in Ashworth Manor</li>
+            <li><strong>10 chapters</strong> in Blackwater Boathouse</li>
+            <li><strong>7 chapters</strong> in Hollowmere Sanatorium</li>
           </ul>
           <p>Each chapter introduces new gameplay mechanics, story developments, and hidden objects to find. The chapters are designed to be completed in order, as the story builds upon your discoveries from previous rooms.</p>
+        </>
+      },
+      {
+        q: 'What is the Winter House event?',
+        a: <>
+          <p><strong>The Winter House</strong> is a Holiday Special with its own story and five extra rooms: the Snowy Porch, the Christmas Parlour, the Christmas Kitchen, Elsie's Bedroom, and the New Year Clock Room.</p>
+          <p>It is free and open in the game from <strong>24 December to 10 January</strong>. Start it from the main menu. You don't need to finish the main chapters first.</p>
+          <p>If you can't see it, update the game on Google Play and check that your device's date is correct.</p>
         </>
       },
       {
@@ -256,15 +256,10 @@ const faqs = [
         a: <>
           <p>You can adjust the sound and music settings from within the game:</p>
           <ol>
-            <li>Open the main menu or pause menu</li>
-            <li>Look for the "Settings" or "Options" button (usually a gear icon)</li>
-            <li>Use the sliders to adjust:</li>
-            <ul>
-              <li><strong>Music Volume</strong> - Background music</li>
-              <li><strong>Sound Effects</strong> - Game sounds and object interactions</li>
-              <li><strong>Effects Volume</strong> - Specific sound effects</li>
-              <li><strong>Vibration</strong> - Toggle haptic feedback on/off</li>
-            </ul>
+            <li>Open the main menu and select Settings</li>
+            <li>Use the Music and Sound Effects sliders to adjust their volumes</li>
+            <li>Use the Sound toggle to mute or unmute all audio</li>
+            <li>Use the Vibration toggle to control haptic feedback</li>
           </ol>
           <p>Your settings are automatically saved and will persist between game sessions.</p>
         </>
@@ -286,13 +281,14 @@ const faqs = [
         a: <>
           <p>The Forgotten House requests the INTERNET permission for the following reasons:</p>
           <ul>
+            <li><strong>Chapter Server Checks</strong> - To verify the chapter server when the game starts and whenever a chapter opens</li>
+            <li><strong>Chapter Downloads</strong> - To download chapter packs as you progress and cache them on your device</li>
             <li><strong>Loading Ads</strong> - To display the advertisements that support the free game</li>
             <li><strong>Ad-Based Hints</strong> - To fetch optional video ads that you can watch for additional hints</li>
-            <li><strong>Update Checks</strong> - To check for new game updates</li>
           </ul>
           <p><strong>Important Privacy Notes:</strong></p>
           <ul>
-            <li>The game itself plays <strong>completely offline</strong> - you don't need internet to play</li>
+            <li>An internet connection is required to open chapters, including cached chapters</li>
             <li>No personal data is collected by us</li>
             <li>All data used by ads is handled by Google AdMob according to their privacy policy</li>
             <li>See our <a href="/privacy">Privacy Policy</a> for complete details</li>
@@ -305,7 +301,8 @@ const faqs = [
           <p>If you want to start over from the beginning, you have a few options:</p>
           <ol>
             <li><strong>Replay Individual Chapters</strong> - You can replay any completed chapter without affecting your overall progress</li>
-            <li><strong>Clear Save Data</strong> (Most thorough):
+            <li><strong>Reset All Progress</strong> - Open Chapters from the main menu, select Reset All Progress, then confirm by selecting it a second time. Your sound and vibration settings are retained.</li>
+            <li><strong>Clear Save Data</strong> (also resets settings):
               <ol>
                 <li>Go to your Android device's Settings</li>
                 <li>Find "Apps" or "Application Manager"</li>
@@ -390,8 +387,8 @@ const faqs = [
           <p>Stay up-to-date with The Forgotten House news and updates through these channels:</p>
           <ul>
             <li><strong>Play Store Listing</strong> - Check the "What's New" section for the latest updates and changes</li>
-            <li><strong>This Website</strong> - Visit <a href="/">theforgottenhouse.com</a> for announcements and news</li>
-            <li><strong>Email Notifications</strong> - We may send important updates to the email associated with your Google Play account (very rare, only for major announcements)</li>
+            <li><strong>This Website</strong> - Visit <a href="/">theforgottenhouse.wajeeha.dev</a> for announcements and news</li>
+            <li><strong>Google Play Notifications</strong> - Use the Play Store app's update-notification settings to receive alerts about app updates</li>
           </ul>
           <p><strong>Upcoming Features:</strong></p>
           <ul>

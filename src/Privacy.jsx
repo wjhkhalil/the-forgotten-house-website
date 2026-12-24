@@ -1,6 +1,6 @@
 // Shown at /privacy. Keep this in step with the game: if a new SDK, analytics
 // or online feature is added, the "What the game collects" section must change.
-const EFFECTIVE_DATE = 'November 6, 2026';
+const EFFECTIVE_DATE = 'December 13, 2026';
 const CONTACT_EMAIL = 'heyitswajeeha@gmail.com';
 
 const sections = [
@@ -12,6 +12,7 @@ const sections = [
       <li>You do not create an account, and we never ask for your name, email address, phone number or photos.</li>
       <li>Your progress and settings are saved only on your own device. We do not receive them.</li>
       <li>The game shows ads through Google AdMob. Google may collect some device information to deliver and measure those ads, as described below.</li>
+      <li>The game connects to our Cloudflare-hosted chapter server to check and download chapter content. Cloudflare processes technical request information such as your IP address to deliver that content.</li>
       <li>We do not sell personal information, and we do not run our own analytics or tracking.</li>
     </ul>
   </>],
@@ -43,7 +44,7 @@ const sections = [
   </>],
   ['Permissions the game uses', <>
     <ul>
-      <li><strong>Internet and network state</strong> — to load ads. The game itself plays fully offline.</li>
+      <li><strong>Internet and network state</strong> — to check the chapter server when the game starts and whenever a chapter opens, download chapter packs, and load ads. An internet connection is required to play.</li>
       <li><strong>Advertising ID</strong> — used by Google AdMob as described above.</li>
       <li><strong>Vibration</strong> — for gentle haptic feedback, which you can turn off in the game’s settings.</li>
     </ul>
@@ -52,8 +53,8 @@ const sections = [
   ['Children', <>
     <p>The game is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has provided personal information through the game, contact us and we will help remove it.</p>
   </>],
-  ['This website', <>
-    <p>This website does not use cookies, analytics or advertising. It is hosted by Cloudflare, which processes basic technical information such as your IP address and browser type to deliver the pages and protect them from abuse. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare’s Privacy Policy</a>.</p>
+  ['Website and chapter hosting', <>
+    <p>This website does not use cookies, analytics or advertising. The website and the game's chapter packs are hosted by Cloudflare, which processes basic technical information such as your IP address and browser type to deliver content and protect it from abuse. Chapter checks and downloads do not include your save file, Journal, name or email address. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare’s Privacy Policy</a>.</p>
   </>],
   ['Data security and retention', <>
     <p>Because we do not collect personal information ourselves, we hold none to store or delete. Your save file stays on your device until you remove it. Data collected by Google is kept according to Google’s retention policies.</p>

@@ -1,0 +1,12 @@
+{
+  "name": "The Forgotten House",
+  "short_name": "Forgotten House",
+  "description": "A story-driven hidden-object mystery game for Android.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060d16",
+  "theme_color": "#07111d",
+  "icons": [
+    { "src": "/favicon-256x256.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}
